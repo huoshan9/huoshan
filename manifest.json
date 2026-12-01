@@ -1,9 +1,0 @@
-{
-  "name": "题库",
-  "short_name": "题库",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
-  "icons": []
-}
