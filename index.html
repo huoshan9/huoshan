@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随机题库PWA</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlJhbmRvbSBRdWl6IiwKICAic2hvcnRfbmFtZSI6ICJRdWl6IiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmZmZmZmYiLAogICJ0aGVtZV9jb2xvciI6ICIjMjI4OGYwIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiUzRSUzQ3JlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzIyODhmMCIvJTNFJTNDdGV4dCB4PSI1MCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI1MCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiJTNFUSUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+<meta name="theme-color" content="#2288f0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui, sans-serif}
+body{padding:16px;background:#f6f7f9}
+.box{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #00000012}
+textarea{width:100%;min-height:140px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{padding:10px 16px;border:none;border-radius:8px;background:#2288f0;color:#fff;font-size:15px;margin:4px;cursor:pointer}
+#question{font-size:18px;font-weight:500;margin:10px 0}
+#answer{margin-top:12px;color:#444;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h3>导入题库文本</h3>
+<p style="font-size:13px;color:#666;margin:6px 0">一题一行，格式：题目|||答案</p>
+<textarea id="txtInput" placeholder="示例：
+1+1等于几？|||2
+地球是什么形状？|||球体"></textarea>
+<br>
+<button onclick="loadQuiz()">加载题库</button>
+<input type="file" id="fileIn" accept=".txt" onchange="readFile(this)">
+</div>
+
+<div class="box">
+<h3>随机抽题</h3>
+<div id="question">还没有加载题目</div>
+<button onclick="randomQuiz()">下一题</button>
+<button onclick="showAns()">显示答案</button>
+<div id="answer"></div>
+</div>
+
+<script>
+let quizList = [];
+// 从文本框加载
+function loadQuiz(){
+  const raw = document.getElementById('txtInput').value.trim();
+  if(!raw)return alert("请输入内容");
+  parseQuiz(raw);
+}
+// 解析题目
+function parseQuiz(text){
+  const lines = text.split('\n').filter(i=>i.trim());
+  quizList = [];
+  lines.forEach(line=>{
+    const sp = line.split('|||');
+    if(sp.length>=2) quizList.push({q:sp[0].trim(),a:sp[1].trim()})
+  })
+  alert(`成功载入 ${quizList.length} 道题`);
+  document.getElementById('answer').style.display='none';
+  document.getElementById('question').innerText="点击【下一题】开始";
+}
+// 读取txt文档导入
+function readFile(f){
+  const fr = new FileReader();
+  fr.onload = e=>parseQuiz(e.target.result);
+  fr.readAsText(f.files[0]);
+}
+// 随机抽题
+function randomQuiz(){
+  if(quizList.length===0)return alert("先加载题库");
+  const r = quizList[Math.floor(Math.random()*quizList.length)];
+  document.getElementById('question').innerText = r.q;
+  document.getElementById('answer').innerText = r.a;
+  document.getElementById('answer').style.display='none';
+}
+function showAns(){
+  document.getElementById('answer').style.display='block';
+}
+
+// Service Worker 离线缓存
+if ('serviceWorker' in navigator) {
+  const swCode = `
+const CACHE = 'quiz-v1';
+const urls = ['./'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls))));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))))
+`;
+  const swBlob = new Blob([swCode],{type:'application/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl);
+}
+</script>
+</body>
+</html>
