@@ -9,12 +9,12 @@
   "theme_color": "#2288f0",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Blue_question_circle.svg/192px-Blue_question_circle.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Blue_question_circle.svg/512px-Blue_question_circle.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
