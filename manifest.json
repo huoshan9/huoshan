@@ -1,6 +1,6 @@
 {
-  "name": "随机题库PWA",
-  "short_name": "题库",
+  "name": "钬山",
+  "short_name": "huoshan",
   "id": "com.huoshan.quiz",
   "description": "本地导入txt题库，随机抽题刷题，支持自定义题目，离线使用",
   "start_url": "./index.html",
@@ -9,14 +9,9 @@
   "theme_color": "#2288f0",
   "icons": [
     {
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Blue_question_circle.svg/192px-Blue_question_circle.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Blue_question_circle.svg/512px-Blue_question_circle.png",
+      "src": "./mmexport1792853437494.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
